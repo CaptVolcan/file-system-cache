@@ -1,7 +1,7 @@
 import { pathExists, readJson, removeSync } from 'fs-extra/esm';
 import * as fs from 'node:fs';
 import * as fsp from 'node:fs/promises';
-import { type t } from '../common.t';
+import { HashAlgorithm } from '../types';
 import { R, crypto, fsPath } from './libs';
 
 export const isNothing = (value: any) => R.isNil(value) || R.isEmpty(value);
@@ -43,7 +43,7 @@ export const filePathsP = async (basePath: string, ns: string): Promise<string[]
  * Turns a set of values into a HEX hash code.
  * @param values: The set of values to hash.
  */
-export const hash = (algorithm: t.HashAlgorithm, ...values: any[]) => {
+export const hash = (algorithm: HashAlgorithm, ...values: any[]) => {
   if (R.pipe(compact, R.isEmpty)(values)) return undefined;
   const resultHash = crypto.createHash(algorithm);
   const addValue = (value: any) => resultHash.update(value);
@@ -52,7 +52,7 @@ export const hash = (algorithm: t.HashAlgorithm, ...values: any[]) => {
   return resultHash.digest('hex');
 };
 
-export const hashExists = (algorithm: t.HashAlgorithm) => {
+export const hashExists = (algorithm: HashAlgorithm) => {
   return crypto.getHashes().includes(algorithm);
 };
 

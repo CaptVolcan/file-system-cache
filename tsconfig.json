@@ -5,6 +5,7 @@
     "moduleResolution": "bundler",
     "declaration": true,
     "outDir": "lib",
+    "rootDir": "./src",
     "strict": true,
     "removeComments": true,
     "esModuleInterop": true

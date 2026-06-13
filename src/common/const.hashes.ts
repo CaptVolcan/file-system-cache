@@ -4,9 +4,9 @@
  *    - generator:  script.ts/generate-hashtype.ts
  *    - command:    yarn run gen:hashtype
  */
-import { type t } from '../common.t';
+import { HashAlgorithm } from '../types';
 
-export const hashAlgorithms: t.HashAlgorithm[] = [
+export const hashAlgorithms: HashAlgorithm[] = [
   'RSA-MD5',
   'RSA-RIPEMD160',
   'RSA-SHA1',
